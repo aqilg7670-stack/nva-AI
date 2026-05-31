@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova AI by Danz</title>
+<style>
+:root{--bg:#000;--card:#0a0a0f;--b:#1a1a25;--t:#e5e7eb;--p:#8b5cf6;--p2:#a78bfa}
+*{margin:0;padding:0;box-sizing:border-box;font:13px 'Segoe UI',Arial,sans-serif}
+body{background:var(--bg);color:var(--t);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body::before{
+  content:'';
+  position:fixed;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(white 1px,transparent 1px),radial-gradient(white 2px,transparent 2px);
+  background-size:50px 50px,100px 100px,200px 200px;
+  background-position:0 0,20px 20px,50px 50px;
+  opacity:0.12;
+  z-index:-1;
+  animation:stars 150s linear infinite,twinkle 4s ease-in-out infinite;
+}
+@keyframes stars{
+  from{transform:translate(0,0) rotate(0deg)}
+  to{transform:translate(-300px,-300px) rotate(360deg)}
+}
+@keyframes twinkle{
+ 0%,100%{opacity:0.12}
+ 50%{opacity:0.25}
+}
+
+.h{padding:12px;background:transparent;display:flex;justify-content:space-between}
+.h h1{font-size:16px;font-weight:600;color:var(--t)}
+.owner{font-size:10px;opacity:0.5;color:#9ca3af}
+.btn{background:0;border:0;color:var(--t);font-size:20px;cursor:pointer;opacity:0.7}
+.w{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:20px}
+.logo{
+  width:60px;height:60px;
+  background:linear-gradient(135deg,var(--p),var(--p2));
+  border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:bold;color:#fff;
+  box-shadow:0 0 30px rgba(139,92,246,0.4);
+  animation:glow 2s ease-in-out infinite;
+}
+@keyframes glow{
+ 0%,100%{box-shadow:0 0 20px rgba(139,92,246,0.4),0 0 40px rgba(139,92,246,0.2)}
+ 50%{box-shadow:0 0 40px rgba(139,92,246,0.8),0 0 80px rgba(139,92,246,0.4)}
+}
+.w h2{font-size:18px;font-weight:600}
+.w p{font-size:12px;opacity:0.5}
+.sug{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:350px}
+.sug button{padding:12px;background:var(--card);border:1px solid var(--b);border-radius:12px;color:var(--t);cursor:pointer;text-align:left;font-size:12px}
+.sug button:active{transform:scale(0.97);border-color:var(--p)}
+.c{flex:1;overflow:auto;padding:15px;display:none;flex-direction:column;gap:10px}
+.b{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.5;font-size:14px}
+.u{background:var(--p);align-self:flex-end;color:#fff}
+.ai{background:var(--card);align-self:flex-start;border:1px solid var(--b)}
+.ai img{max-width:100%;border-radius:12px;margin-top:5px}
+.inp{padding:12px;background:transparent;border-top:2px solid var(--p);display:none;gap:8px;align-items:center;box-shadow:0 -2px 20px rgba(139,92,246,0.3)}
+#t{flex:1;padding:12px 16px;border-radius:25px;border:2px solid var(--p);background:var(--card);color:var(--t);outline:0;font-size:14px;box-shadow:0 0 15px rgba(139,92,246,0.2)}
+#t:focus{border-color:var(--p2);box-shadow:0 0 25px rgba(139,92,246,0.5)}
+#s{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(139,92,246,0.4);transition:0.1s}
+#s:active{transform:scale(0.9)}
+#m,#i{width:44px;height:44px;border-radius:50%;border:2px solid var(--p);background:var(--card);color:var(--p);font-size:18px;cursor:pointer}
+#m.rec{background:#ef4444;border-color:#ef4444;color:#fff}
+.side{position:fixed;left:-260px;top:0;width:260px;height:100%;background:var(--card);border-right:1px solid var(--b);transition:0.3s;z-index:1000;padding-top:60px}
+.side.on{left:0}
+.side div{padding:14px 20px;border-bottom:1px solid var(--b);cursor:pointer;color:var(--t);font-size:14px}
+.ov{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:none;z-index:999}
+.ov.on{display:block}
+.pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);padding:20px;border-radius:16px;border:1px solid var(--b);display:none;z-index:1001;width:90%;max-width:320px}
+.pop.on{display:block}
+.pop h3{margin-bottom:10px;font-size:16px}
+.pop input{width:100%;padding:10px;margin:10px 0;background:var(--bg);border:2px solid var(--p);border-radius:10px;color:var(--t);outline:0;box-shadow:0 0 10px rgba(139,92,246,0.2)}
+.pop button{width:100%;padding:10px;margin-top:8px;background:var(--p);border:0;border-radius:10px;color:#fff;font-weight:600;cursor:pointer}
+.hist{max-height:160px;overflow:auto;margin-top:8px}
+.hist div{padding:8px;background:var(--bg);margin:5px 0;border-radius:8px;cursor:pointer;font-size:13px;border:1px solid var(--b)}
+.load{display:flex;gap:5px;padding:5px}
+.load span{width:6px;height:6px;background:var(--p);border-radius:50%;animation:b 1.4s infinite}
+.load span:nth-child(1){animation-delay:-0.32s}
+.load span:nth-child(2){animation-delay:-0.16s}
+@keyframes b{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<audio id="whoosh" preload="auto">
+<source src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU..." type="audio/wav">
+</audio>
+
+<div class="ov" id="ov" onclick="menu()"></div>
+<div class="side" id="side">
+<div onclick="newChat()">🆕 Chat Baru</div>
+<div onclick="loadHist()">💾 History</div>
+<div onclick="setting()">⚙️ API Key</div>
+</div>
+
+<div class="pop" id="set">
+<h3>⚙️ API Key</h3>
+<input type="password" id="key" placeholder="gsk_xxx">
+<button onclick="saveKey()">Save</button>
+<button onclick="closeSet()" style="background:#333">Close</button>
+</div>
+
+<div class="pop" id="hist">
+<h3>💾 History</h3>
+<div class="hist" id="histList"></div>
+<button onclick="closeHist()" style="background:#333">Close</button>
+</div>
+
+<div class="h">
+<button class="btn" onclick="menu()">☰</button>
+<div style="text-align:center">
+<h1>NOVA AI</h1>
+<div class="owner">by Danz</div>
+</div>
+<button class="btn" onclick="setting()">⚙️</button>
+</div>
+
+<div class="w" id="w">
+<div class="logo">N</div>
+<h2>NOVA AI</h2>
+<p>by Danz</p>
+<div class="sug">
+<button onclick="q('Debug kode')">💻 Debug kode</button>
+<button onclick="q('Bikin HTML')">📄 Bikin HTML</button>
+<button onclick="q('Bikin script')">⚡ Bikin script</button>
+<button onclick="q('Tips & Steps')">✨ Tips & Steps</button>
+<button onclick="q('Jelasin ini')">💬 Jelasin ini</button>
+<button onclick="q('Analisis')">📊 Analisis</button>
+</div>
+</div>
+
+<div class="c" id="c"></div>
+<div class="inp" id="inp">
+<button id="i" onclick="img()">🖼️</button>
+<button id="m" onclick="mic()">🎤</button>
+<input type="text" id="t" placeholder="Buatkan script...">
+<button id="s">➤</button>
+</div>
+
+<script>
+let KEY=localStorage.k||"",chats=JSON.parse(localStorage.cs||'[]'),cur=[{role:"system",content:"Kau Nova AI by Aqil. Kau dibangunkan oleh Aqil. Tapi dekat user kau guna nama 'by Danz'. Sembang santai macam kawan. Guna 'bro', 'geng', 'meh', 'aku', 'kau'. Jawab ringkas, straight to point."}],rec=null,recOn=0;
+document.getElementById('key').value=KEY;
+if(window.webkitSpeechRecognition){rec=new webkitSpeechRecognition();rec.lang='ms-MY';rec.onresult=e=>{t.value=e.results[0][0].transcript;mic()};rec.onend=()=>{m.classList.remove('rec');recOn=0}}
+function menu(){side.classList.toggle('on');ov.classList.toggle('on')}
+function setting(){menu();set.classList.add('on');ov.classList.add('on')}
+function closeSet(){set.classList.remove('on');ov.classList.remove('on')}
+function saveKey(){KEY=key.value;localStorage.k=KEY;alert('Saved!');closeSet()}
+function save(){if(cur.length>1){chats.unshift({t:cur[1].content.slice(0,20)+'...',d:cur});chats=chats.slice(0,10);localStorage.cs=JSON.stringify(chats)}}
+function loadHist(){menu();histList.innerHTML='';chats.forEach((x,i)=>{let d=document.createElement('div');d.textContent=x.t;d.onclick=()=>load(i);histList.appendChild(d)});hist.classList.add('on');ov.classList.add('on')}
+function load(i){cur=chats[i].d;c.innerHTML='';w.style.display='none';c.style.display='flex';inp.style.display='flex';cur.slice(1).forEach(m=>add(m.content,m.role=='user'));closeHist()}
+function closeHist(){hist.classList.remove('on');ov.classList.remove('on')}
+function newChat(){save();c.innerHTML='';w.style.display='flex';c.style.display='none';inp.style.display='none';cur=[{role:"system",content:"Kau Nova AI by Aqil. Kau dibangunkan oleh Aqil. Tapi dekat user kau guna nama 'by Danz'."}];menu()}
+function q(x){t.value=x;send()}
+function mic(){if(!rec)return alert('Tak support');recOn?rec.stop():rec.start(),m.classList.toggle('rec'),recOn=!recOn}
+function add(x,u=0,img=0){let b=document.createElement('div');b.className='b '+(u?'u':'ai');if(img){b.innerHTML=`<img src="${x}">`;c.appendChild(b)}else if(u){b.textContent=x;c.appendChild(b)}else{c.appendChild(b);let i=0;let y=setInterval(()=>{b.textContent=x.slice(0,i)+(i<x.length?'|':'');i++;c.scrollTop=c.scrollHeight;if(i>x.length){clearInterval(y);b.textContent=x}},15)}c.scrollTop=c.scrollHeight}
+function loading(){let l=document.createElement('div');l.id='l';l.className='b ai';l.innerHTML='<div class="load"><span></span><span></span><span></span></div>';c.appendChild(l)}
+function unLoad(){l?.remove()}
+function playWhoosh(){whoosh.currentTime=0;whoosh.play().catch(()=>{})}
+async function send(){let x=t.value.trim();if(!x)return;if(!KEY.startsWith('gsk_')){alert('Set API key!');setting();return}playWhoosh();w.style.display='none';c.style.display='flex';inp.style.display='flex';add(x,1);cur.push({role:"user",content:x});loading();s.disabled=1;t.value='';try{let r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"llama-3.1-8b-instant",messages:cur,max_tokens:500})});let d=await r.json();unLoad();if(d.choices){add(d.choices[0].message.content,0);cur.push({role:"assistant",content:d.choices[0].message.content})}else add("Error: "+d.error?.message,0)}catch(e){unLoad();add("Tak connect bro",0)}s.disabled=0}
+async function img(){let p=t.value.trim();if(!p)return alert('Taip prompt');playWhoosh();add("Lukis: "+p,1);loading();t.value='';setTimeout(()=>{unLoad();add(`https://image.pollinations.ai/prompt/${encodeURIComponent(p)}?w=350&h=350`,0,1)},800)}
+s.onclick=send;t.onkeypress=e=>{if(e.key=='Enter')send()};onbeforeunload=save;
+</script>
+</body>
+</html>
